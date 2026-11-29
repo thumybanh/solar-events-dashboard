@@ -853918,5 +853918,50 @@
     "matched_lmsal_id": "gev_20261127_1841",
     "pix_x": 68.52657950874587,
     "pix_y": 283.86574944925064
+  },
+  {
+    "event_id": "noaa_20261128_8960",
+    "date": "2026-11-28",
+    "begin": "2026-11-28 04:19:00",
+    "peak": "2026-11-28 04:28:00",
+    "end": "2026-11-28 04:44:00",
+    "goes_class": "C2.1",
+    "observatory": "G18",
+    "active_region": 4584,
+    "location": "S12E69",
+    "quality_flag": "HIGH",
+    "matched_lmsal_id": "gev_20261128_0419",
+    "pix_x": 73.13521946803485,
+    "pix_y": 297.63431282630535
+  },
+  {
+    "event_id": "noaa_20261128_8970",
+    "date": "2026-11-28",
+    "begin": "2026-11-28 06:32:00",
+    "peak": "2026-11-28 06:41:00",
+    "end": "2026-11-28 06:54:00",
+    "goes_class": "B9.7",
+    "observatory": "G18",
+    "active_region": null,
+    "location": null,
+    "quality_flag": "HIGH",
+    "matched_lmsal_id": "gev_20261128_0632",
+    "pix_x": null,
+    "pix_y": null
+  },
+  {
+    "event_id": "noaa_20261128_9030",
+    "date": "2026-11-28",
+    "begin": "2026-11-28 23:58:00",
+    "peak": "2026-11-29 00:02:00",
+    "end": "2026-11-29 00:10:00",
+    "goes_class": "B4.9",
+    "observatory": "G18",
+    "active_region": null,
+    "location": null,
+    "quality_flag": "N/A",
+    "matched_lmsal_id": null,
+    "pix_x": null,
+    "pix_y": null
   }
 ]

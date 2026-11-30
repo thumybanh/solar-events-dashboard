@@ -1233748,5 +1233748,35 @@
     "location_source": "XRS",
     "pix_x": 67.00856957853819,
     "pix_y": 280.39934125777467
+  },
+  {
+    "event_id": "sq_202611280419",
+    "start": "2026-11-28 04:19:00",
+    "peak": "2026-11-28 04:28:00",
+    "end": "2026-11-28 04:44:00",
+    "goes_class": "C2.1",
+    "peak_flux": 2.161e-06,
+    "background_flux": 4.298e-07,
+    "satellite": "GOES-18",
+    "active_region": 4584,
+    "location": "S14E76",
+    "location_source": "XRS",
+    "pix_x": 67.57101332216016,
+    "pix_y": 304.4186946487508
+  },
+  {
+    "event_id": "sq_202611280632",
+    "start": "2026-11-28 06:32:00",
+    "peak": "2026-11-28 06:41:00",
+    "end": "2026-11-28 06:54:00",
+    "goes_class": "B9.7",
+    "peak_flux": 9.732e-07,
+    "background_flux": 4.466e-07,
+    "satellite": "GOES-18",
+    "active_region": null,
+    "location": null,
+    "location_source": null,
+    "pix_x": null,
+    "pix_y": null
   }
 ]

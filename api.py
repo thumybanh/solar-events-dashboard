@@ -16,13 +16,13 @@ from api_sources import SOURCES, FilterError, compare, parse_filters
 DEFAULT_LIMIT = 1000
 MAX_LIMIT = 30000
 
-LMSAL = SOURCES['lmsal']
+SSW = SOURCES['ssw']
 
 app = FastAPI(
     title="Solar Events API",
     description=(
-        "Solar flare events from three catalogues: the LMSAL SolarSoft archive, NOAA/SWPC "
-        "X-ray event reports, and the NCEI science-quality GOES flare report. LMSAL and NOAA "
+        "Solar flare events from three catalogues: SSW (the SolarSoft Latest Events archive, hosted by LMSAL), NOAA/SWPC "
+        "X-ray event reports, and the NCEI science-quality GOES flare report. SSW and NOAA "
         "are cross-checked against each other (quality_flag) and every flare with a position "
         "has image pixel coordinates. Free to use for research."
     ),
@@ -59,7 +59,7 @@ def _updated(source):
 
 
 def get_events():
-    return LMSAL.all()
+    return SSW.all()
 
 
 @app.get('/')
@@ -69,16 +69,16 @@ def home():
         "docs": "/docs",
         "total_events": len(get_events()),
         "endpoints": {
-            "/events": "LMSAL event list (start_date, end_date, goes_class, active_region, quality_flag, limit, offset)",
-            "/events/{event_id}": "a single LMSAL event by id, e.g. gev_20260901_0054",
+            "/events": "SSW event list (start_date, end_date, goes_class, active_region, quality_flag, limit, offset)",
+            "/events/{event_id}": "a single SSW event by id, e.g. gev_20260901_0054",
             "/events/download/": "same filters, returned as a file attachment (no limit)",
-            "/stats": "LMSAL dataset summary",
+            "/stats": "SSW dataset summary",
             "/noaa/events": "NOAA/SWPC X-ray flares; same filters, plus /noaa/events/{id}, /noaa/events/download, /noaa/stats",
             "/sciquality/events": "NCEI science-quality GOES flares; same filters except quality_flag, plus /{id}, /download, /stats",
             "/compare": "flare counts or individual flares per source, for the comparison chart",
         },
         "quality_flag": {
-            "HIGH": "the other catalogue (LMSAL vs NOAA) has a flare of the same class starting at about the same time",
+            "HIGH": "the other catalogue (SSW vs NOAA) has a flare of the same class starting at about the same time",
             "LOW": "the other catalogue has a flare starting at about the same time, but of a different class",
             "N/A": "the other catalogue has nothing starting at about the same time (or this flare has no begin time/class)",
         },
@@ -87,7 +87,7 @@ def home():
 
 @app.get('/stats')
 def stats():
-    summary = LMSAL.stats()
+    summary = SSW.stats()
     return {
         "total_events": summary['total_events'],
         "first_event": summary['first_event'] and summary['first_event'].replace('-', '/'),
@@ -96,7 +96,7 @@ def stats():
         "quality_low": summary['flags']['LOW'],
         "quality_na": summary['flags']['N/A'],
         "with_coordinates": summary['with_location'],
-        "data_updated": _updated(LMSAL),
+        "data_updated": _updated(SSW),
     }
 
 
@@ -156,7 +156,7 @@ def add_source_routes(prefix, source):
 
 @app.get('/compare', tags=['Compare'])
 def compare_sources(
-    sources: str = 'lmsal,noaa,sciquality',
+    sources: str = 'ssw,noaa,sciquality',
     start_date: str = None,
     end_date: str = None,
     goes_class: str = None,
@@ -195,7 +195,7 @@ def closest_solar_image(date: str, source_id: int):
     return body
 
 
-add_source_routes('', LMSAL)  # LMSAL keeps the original paths: /events, /events/download, /events/{id}
+add_source_routes('', SSW)  # SSW keeps the original paths: /events, /events/download, /events/{id}
 add_source_routes('/noaa', SOURCES['noaa'])
 add_source_routes('/sciquality', SOURCES['sciquality'])
 

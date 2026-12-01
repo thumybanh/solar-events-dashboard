@@ -21,16 +21,16 @@ class FilterError(ValueError):
     """A filter value the API can't use. The message says what was expected."""
 
 
-def _lmsal_time(e):
+def _ssw_time(e):
     return e['event_start'].replace('/', '-')
 
 
-def _lmsal_region(e):
+def _ssw_region(e):
     match = re.search(r'\(\s*(\d+)\s*\)', e.get('event_position') or '')
     return int(match.group(1)) % 10000 if match else None
 
 
-def _lmsal_peak(e):
+def _ssw_peak(e):
     # event_peak is a bare clock time; a peak earlier than the start ran past midnight
     start = datetime.strptime(e['event_start'], '%Y/%m/%d %H:%M:%S')
     try:
@@ -43,13 +43,13 @@ def _lmsal_peak(e):
     return peak.strftime('%Y-%m-%d %H:%M:%S')
 
 
-LMSAL_FIELDS = {
-    'label': 'LMSAL',
-    'peak': _lmsal_peak,
+SSW_FIELDS = {
+    'label': 'SSW',
+    'peak': _ssw_peak,
     'flux': lambda e: class_to_flux(e.get('event_GOES')),
-    'time': _lmsal_time,
+    'time': _ssw_time,
     'goes_class': lambda e: e.get('event_GOES'),
-    'region': _lmsal_region,
+    'region': _ssw_region,
     'flag': lambda e: e.get('quality_flag'),
     'has_location': lambda e: e.get('pix_x') is not None,
 }
@@ -237,13 +237,17 @@ def _bins(start, end, size):
     return [str(y) for y in range(first.year, last.year + 1)]
 
 
+SOURCE_ALIASES = {'lmsal': 'ssw'}   # the old name, so links and scripts written before the rename keep working
+
+
 def compare(sources, names, filters):
     """Chart data for the selected sources: individual flares for short ranges, counts per bin otherwise."""
+    names = list(dict.fromkeys(SOURCE_ALIASES.get(n, n) for n in names))
     if not names:
-        raise FilterError("sources must name at least one of lmsal, noaa, sciquality")
+        raise FilterError("sources must name at least one of ssw, noaa, sciquality")
     unknown = [n for n in names if n not in sources]
     if unknown:
-        raise FilterError(f"sources must be lmsal, noaa or sciquality, got {', '.join(unknown)}")
+        raise FilterError(f"sources must be ssw, noaa or sciquality, got {', '.join(unknown)}")
 
     chosen = [sources[n] for n in names]
     dated = {s.label: [r for r in s.filter(filters) if s.time(r)] for s in chosen}
@@ -271,7 +275,7 @@ def compare(sources, names, filters):
     span = (datetime.strptime(end, '%Y-%m-%d') - datetime.strptime(start, '%Y-%m-%d')).days + 1
     # the 0.7 scaling only shows where flux is plotted or a class filter sorts flares by class
     if 'sciquality' in names and start < SCALING_CHANGE and (span <= FLARES_MAX_DAYS or 'goes_class' in filters):
-        result['notes'].append('Before 2019-12-09, LMSAL and NOAA fluxes and classes follow the SWPC convention of '
+        result['notes'].append('Before 2019-12-09, SSW and NOAA fluxes and classes follow the SWPC convention of '
                                'scaling GOES fluxes by 0.7; SciQuality is unscaled, so the same flare reads about 1.4x '
                                'higher (and can fall in a higher class) in SciQuality. Values are shown as published.')
     if span <= FLARES_MAX_DAYS:
@@ -301,7 +305,7 @@ def compare(sources, names, filters):
 
 
 SOURCES = {
-    'lmsal': Source('lmsal', os.environ.get('LMSAL_EVENTS_PATH', os.path.join(DATA_DIR, 'events.json')), LMSAL_FIELDS),
+    'ssw': Source('ssw', os.environ.get('LMSAL_EVENTS_PATH', os.path.join(DATA_DIR, 'events.json')), SSW_FIELDS),
     'noaa': Source('noaa', os.environ.get('NOAA_EVENTS_PATH', os.path.join(DATA_DIR, 'noaa_events.json')), NOAA_FIELDS),
     'sciquality': Source('sciquality', os.environ.get('SCIQUALITY_EVENTS_PATH', os.path.join(DATA_DIR, 'sciquality_events.json')), SCIQUALITY_FIELDS),
 }

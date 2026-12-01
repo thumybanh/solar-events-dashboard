@@ -1,10 +1,11 @@
 # Solar Events Dashboard
  
 A full-stack web application for exploring, comparing and downloading solar flare records from three
-catalogues: **LMSAL** (Lockheed Martin Solar and Astrophysics Laboratory, SolarSoft latest events),
+catalogues: **SSW** (the SolarSoft Latest Events archive, hosted by the Lockheed Martin Solar and Astrophysics
+Laboratory, LMSAL),
 **NOAA/SWPC** (daily X-ray event reports) and **NCEI SciQuality** (the science-quality GOES XRS flare
-report). LMSAL and NOAA flares are cross-checked against each other (HIGH / LOW / N/A), duplicate
-LMSAL entries are merged, every flare links back to its source record, and a Compare page charts the
+report). SSW and NOAA flares are cross-checked against each other (HIGH / LOW / N/A), duplicate
+SSW entries are merged, every flare links back to its source record, and a Compare page charts the
 three catalogues side by side. A daily GitHub Action keeps the data current and Vercel serves the API
 and the website.
 
@@ -18,30 +19,30 @@ and the website.
 ```mermaid
 flowchart TB
   subgraph sources["External sources"]
-    LMSAL["LMSAL SolarSoft<br/>latest-events snapshots"]
+    SSW["SSW archive<br/>(SolarSoft, hosted by LMSAL)<br/>latest-events snapshots"]
     NOAA["NOAA / SWPC<br/>daily event reports"]
     NCEI["NCEI SciQuality<br/>GOES flare report CSV"]
   end
 
   subgraph bot["GitHub Action: daily-update.yml, 06:00 UTC"]
     direction TB
-    S1["daily_scraper.py<br/>new LMSAL events"] --> S2["lmsal_links.py<br/>each event's LMSAL page"]
+    S1["daily_scraper.py<br/>new SSW events"] --> S2["lmsal_links.py<br/>each event's SSW page"]
     S2 --> S3["dedupe_lmsal.py<br/>merge duplicate entries"]
     N1["noaa_downloader.py<br/>new NOAA reports"]
     Q1["sciquality_downloader.py<br/>sciquality_events.py"]
-    S3 --> M["noaa_matcher.py + noaa_events.py<br/>parse NOAA, flag LMSAL and NOAA<br/>HIGH / LOW / N/A against each other"]
+    S3 --> M["noaa_matcher.py + noaa_events.py<br/>parse NOAA, flag SSW and NOAA<br/>HIGH / LOW / N/A against each other"]
     N1 --> M
     M --> C["coordinates.py<br/>pixel positions for all three"]
     Q1 --> C
     C --> K["shrink check, then commit to main"]
   end
 
-  LMSAL --> S1
+  SSW --> S1
   NOAA --> N1
   NCEI --> Q1
 
   subgraph data["data/ in git"]
-    D1["events.json<br/>LMSAL"]
+    D1["events.json<br/>SSW"]
     D2["noaa_events.json<br/>NOAA"]
     D3["sciquality_events.json<br/>SciQuality"]
   end
@@ -61,10 +62,10 @@ flowchart TB
 
 How the pieces fit:
 
-1. **Collect** (daily, GitHub Action). The scraper adds new LMSAL events and records each one's own
-   LMSAL page; duplicate LMSAL entries (same class, peak and position) are merged; new NOAA reports
+1. **Collect** (daily, GitHub Action). The scraper adds new SSW events and records each one's own
+   SSW page; duplicate SSW entries (same class, peak and position) are merged; new NOAA reports
    and the newest SciQuality report are downloaded.
-2. **Process.** NOAA reports are parsed into one record per X-ray flare; LMSAL and NOAA are flagged
+2. **Process.** NOAA reports are parsed into one record per X-ray flare; SSW and NOAA are flagged
    against each other (a merged flare is compared using every start time it was listed with);
    positions are converted to pixel coordinates on a 512 px solar image.
 3. **Store.** Everything lands in three JSON files under `data/`, committed to `main`. The workflow
@@ -93,19 +94,19 @@ solar-events-dashboard/
 ├── NOTES.md                    # Working notes: findings and open questions
 │
 ├── pipeline/                   # Builds and updates the dataset (order: see Automated Daily Updates)
-│   ├── scraper.py              # Full scrape of every LMSAL event since 2002-09-26
+│   ├── scraper.py              # Full scrape of every SSW event since 2002-09-26
 │   ├── daily_scraper.py        # Resumes from the newest event in events.json (run daily)
-│   ├── lmsal_links.py          # Records each LMSAL event's own page link (provenance); backfills missing ones
-│   ├── dedupe_lmsal.py         # Merges LMSAL entries that are the same flare (kept under merged_from)
+│   ├── lmsal_links.py          # Records each SSW event's own page link (provenance); backfills missing ones
+│   ├── dedupe_lmsal.py         # Merges SSW entries that are the same flare (kept under merged_from)
 │   ├── noaa_downloader.py      # Downloads NOAA event txt files via FTP
 │   ├── noaa_events.py          # Parses every NOAA XRA flare (FLA line gives its location)
-│   ├── noaa_matcher.py         # Flags LMSAL and NOAA HIGH / LOW / N/A against each other; writes both files
+│   ├── noaa_matcher.py         # Flags SSW and NOAA HIGH / LOW / N/A against each other; writes both files
 │   ├── sciquality_downloader.py # Fetches the newest NCEI science-quality flare report
 │   ├── sciquality_events.py    # Converts that CSV to sciquality_events.json
 │   └── coordinates.py          # Converts positions to pixel coordinates for all three catalogues
 │
 ├── data/                       # The dataset (written by pipeline/, read by the API)
-│   ├── events.json             # LMSAL flares: flags, matches, links, merged duplicates, pixels
+│   ├── events.json             # SSW flares: flags, matches, links, merged duplicates, pixels
 │   ├── noaa_events.json        # NOAA X-ray flares: flags, matches, locations, pixels
 │   ├── sciquality_events.json  # NCEI SciQuality flares: fluxes, satellite, locations, pixels
 │   ├── goes_sciquality/        # The raw NCEI report CSV + its metadata
@@ -113,7 +114,7 @@ solar-events-dashboard/
 │   └── noaa_unavailable.txt    # Dates NOAA has no report for, so they aren't re-downloaded
 │
 ├── analysis/                   # Research scripts — read data/, never modify it
-│   ├── compare_events.py       # Field-by-field LMSAL vs NOAA comparison
+│   ├── compare_events.py       # Field-by-field SSW vs NOAA comparison
 │   ├── cross_check.py          # Class disagreements between matched events
 │   ├── timing_analysis.py      # Begin-time differences between the catalogues
 │   ├── window_optimization.py  # Derives the matching window
@@ -126,7 +127,7 @@ solar-events-dashboard/
 │
 ├── frontend/                   # React + Vite website
 │   ├── src/
-│   │   ├── App.jsx             # Tabs (LMSAL / NOAA / SciQuality / Compare); state kept in the URL
+│   │   ├── App.jsx             # Tabs (SSW / NOAA / SciQuality / Compare); state kept in the URL
 │   │   ├── SourceDashboard.jsx # One table + filters + downloads + flare popup, configured per source
 │   │   ├── sources.js          # Per-source columns, flag sentences, source links, merged-entry notes
 │   │   ├── ComparePage.jsx     # Compare search, totals, caption, SVG/CSV download
@@ -221,17 +222,17 @@ Two Vercel projects serve the app:
 
 Run these from the repo root. They live in `pipeline/` and read and write `data/`.
  
-### 1. Scrape All Historical LMSAL Events (run once)
+### 1. Scrape All Historical SSW Events (run once)
 ```bash
 /opt/miniconda3/bin/python pipeline/scraper.py
 ```
-Scrapes all solar flare events from the LMSAL archive starting from the first LMSAL event (2002-09-26) up to today. Merges with existing `data/events.json` without overwriting historical data. Only needs to be run once to build the initial database.
+Scrapes all solar flare events from the SSW archive starting from the first SSW event (2002-09-26) up to today. Merges with existing `data/events.json` without overwriting historical data. Only needs to be run once to build the initial database.
  
 ### 2. Update with New Events (run daily)
 ```bash
 /opt/miniconda3/bin/python pipeline/daily_scraper.py
 ```
-Resumes from the newest event already in `events.json` and scrapes every LMSAL snapshot from that date forward. Merges new events into the existing `events.json` without touching historical data.
+Resumes from the newest event already in `events.json` and scrapes every SSW snapshot from that date forward. Merges new events into the existing `events.json` without touching historical data.
 
 Because the cutoff comes from the data rather than from today's date, a missed run heals itself: if the machine was asleep for six weeks, the next run scrapes all six weeks. No separate backfill step is needed.
 
@@ -252,20 +253,20 @@ crontab -e
 ```
 Connects to the NOAA FTP server (`ftp.swpc.noaa.gov`) and downloads event txt files for each unique date present in `events.json`. Files saved to `data/noaa_data/`. Automatically skips dates where NOAA has no data.
  
-### 3b. Merge Duplicate LMSAL Entries
+### 3b. Merge Duplicate SSW Entries
 ```bash
 /opt/miniconda3/bin/python pipeline/dedupe_lmsal.py
 ```
-LMSAL builds an event's ID from its start time, so when it lists one flare twice with start times a
+SSW builds an event's ID from its start time, so when it lists one flare twice with start times a
 few minutes apart (or corrects the start and lists it again), the flare ends up with two IDs. Two
 entries are treated as the same flare when they have the **same GOES class, same peak time and same
 position**, ignoring the `( AR )` part of the position (one entry often has the region number and the
 other doesn't). On the October 2026 data this merges 408 entries into 403 flares (50,444 → 50,036).
 
-- The merged record is LMSAL's latest version of the flare (the entry still on its most recent
-  snapshot); if LMSAL kept listing both to the end, the one with the earlier start. If only a dropped
+- The merged record is SSW's latest version of the flare (the entry still on its most recent
+  snapshot); if SSW kept listing both to the end, the one with the earlier start. If only a dropped
   entry has the AR number, it is copied over.
-- Every other entry is kept inside it under `merged_from` (ID, times, position, LMSAL link, snapshot
+- Every other entry is kept inside it under `merged_from` (ID, times, position, SSW link, snapshot
   history), and the API still finds a flare by any of its old IDs.
 - The matcher compares NOAA against **every** start time a merged flare was listed with, so merging
   never takes a match away: every NOAA flag is the same as before merging.
@@ -278,7 +279,7 @@ other doesn't). On the October 2026 data this merges 408 entries into 403 flares
 /opt/miniconda3/bin/python pipeline/noaa_matcher.py
 ```
 Parses every NOAA `XRA` flare into `data/noaa_events.json` (via `pipeline/noaa_events.py`) and
-flags LMSAL events and NOAA flares against each other. Both catalogues get a `quality_flag`:
+flags SSW events and NOAA flares against each other. Both catalogues get a `quality_flag`:
  
 | Flag | Condition |
 |------|-----------|
@@ -287,7 +288,7 @@ flags LMSAL events and NOAA flares against each other. Both catalogues get a `qu
 | `N/A` | The other catalogue has nothing starting within the window (or this flare has no begin time or class) |
  
 The closest same-class flare is recorded as `matched_noaa_id` / `matched_lmsal_id`. NOAA flares
-before 2002-09-26 are all `N/A`, since LMSAL's catalogue starts then.
+before 2002-09-26 are all `N/A`, since SSW's catalogue starts then.
  
 Only `XRA` (X-Ray Activity) type NOAA events are used since those are the only ones with GOES
 classifications. Every `XRA` line is kept; a field NOAA left blank (`////`) is stored as `null`
@@ -302,7 +303,7 @@ for how the window was derived.
 ```
 Fetches the newest NCEI science-quality GOES XRS flare report into `data/goes_sciquality/` (it only
 replaces the current file if the new one has the same columns and no fewer flares) and converts it to
-`data/sciquality_events.json`. Fluxes are kept as published — unscaled, unlike SWPC/LMSAL before
+`data/sciquality_events.json`. Fluxes are kept as published — unscaled, unlike SWPC/SSW before
 2019-12-09. SciQuality flares are not flagged against the other catalogues.
 
 ### 6. Calculate Pixel Coordinates
@@ -347,7 +348,7 @@ Accepted by every list and download endpoint:
 | `end_date` | `2026-04-30` | Flares starting on or before this date (the whole day) |
 | `goes_class` | `M`, `X1`, `C2.5` | A family, a class bin (`X1` = X1.0 to X1.9, not X10+), or a class at the precision given |
 | `active_region` | `13664`, `3664`, `AR3664` | NOAA active region (stored as the 4-digit number) |
-| `quality_flag` | `HIGH`, `LOW`, `N/A` | LMSAL and NOAA only |
+| `quality_flag` | `HIGH`, `LOW`, `N/A` | SSW and NOAA only |
 | `limit` | `500` | Rows per page — list endpoints only, default 1000, max 30000 |
 | `offset` | `1000` | Row to start from — list endpoints only |
  
@@ -356,7 +357,7 @@ A value the API can't use returns `400` with a message saying what it expected, 
 A flare whose field is missing never matches a filter on that field; a NOAA flare without a begin
 time is still found by date, using its report's date.
 
-`/compare?sources=lmsal,noaa,sciquality` takes the same date, class and region filters. For ranges
+`/compare?sources=ssw,noaa,sciquality` takes the same date, class and region filters. For ranges
 of 31 days or less it returns each flare (`mode: "flares"`: peak time, class, flux); for longer
 ranges it returns counts per day (up to a year), month (up to 10 years) or year (`mode: "counts"`),
 with every bin present. It also returns per-source `totals`, each source's `coverage` start date,
@@ -419,11 +420,11 @@ day's state of the data and reproduced later.
 ```
 First time setup:
 1. python pipeline/scraper.py          → builds full historical database (2002 to now)
-   python pipeline/dedupe_lmsal.py     → merges LMSAL entries that are the same flare
+   python pipeline/dedupe_lmsal.py     → merges SSW entries that are the same flare
 2. python pipeline/noaa_downloader.py  → downloads NOAA comparison files
 3. python pipeline/sciquality_downloader.py → downloads the NCEI science-quality report
 4. python pipeline/sciquality_events.py    → builds sciquality_events.json
-5. python pipeline/noaa_matcher.py     → builds noaa_events.json, flags LMSAL and NOAA
+5. python pipeline/noaa_matcher.py     → builds noaa_events.json, flags SSW and NOAA
 6. python pipeline/coordinates.py      → adds pixel coordinates to all three
 
 Daily maintenance:
@@ -487,8 +488,8 @@ http://localhost:8000/scrape
  
 ## Frontend Features
  
-- **Source tabs** — `LMSAL | NOAA | SciQuality | Compare`; each source has its own table and columns
-- **Filters** — date range, GOES class, active region, and quality flag (LMSAL and NOAA); the API's
+- **Source tabs** — `SSW | NOAA | SciQuality | Compare`; each source has its own table and columns
+- **Filters** — date range, GOES class, active region, and quality flag (SSW and NOAA); the API's
   error message shows next to the form when a value can't be used
 - **Missing values** — shown as `N/A`, so a flare is never hidden because one detail is missing
 - **Download CSV / JSON** — the full filtered set for the current source, not just the page on screen
@@ -502,7 +503,7 @@ http://localhost:8000/scrape
   "Download figure (SVG)" / "Download data (CSV)". "Compare these" on any table opens it with the
   same filters.
 - **Shareable URLs** — the tab and filters live in the address bar (e.g.
-  `?view=compare&start=2024-05-01&end=2024-05-31`), so Back works and a search can be sent as a link
+  `?view=compare&start=2024-05-01&end=2024-05-31`), so Back works and a search can be sent as a link. Links and API calls written before the rename, with `view=lmsal` or `sources=lmsal`, still work
 - **Download from a link** — add `format=csv` or `format=json` to a source tab's link (e.g.
   `?view=noaa&start=2024-05-01&end=2024-05-31&class=M&format=csv`) and the full filtered set downloads as
   soon as the results load, the same file as the download buttons. `format` is then removed from the
@@ -525,12 +526,12 @@ Each event in `events.json` contains:
 | `event_peak` | Peak time | `13:07:00` |
 | `event_GOES` | GOES classification | `C1.0` |
 | `event_position` | Derived heliographic position | `S18E10` |
-| `seen_in_dates` | LMSAL snapshot URLs where event appeared | `[...]` |
+| `seen_in_dates` | SSW snapshot URLs where event appeared | `[...]` |
 | `quality_flag` | NOAA comparison result | `HIGH`, `LOW` or `N/A` |
 | `matched_noaa_id` | The NOAA flare it matched (HIGH only) | `noaa_20260216_1520` |
-| `matched_via` | Which LMSAL entry's start time made the match (its own ID, or a merged duplicate's) | `gev_20260216_1224` |
-| `merged_from` | Duplicate LMSAL entries merged into this flare, each with its ID, times, position, link and snapshots (only on merged flares) | `[{"event_id": "gev_20261001_2121", ...}]` |
-| `end_time_diff` | LMSAL stop minus NOAA end, in minutes; `null` when unavailable | `0` |
+| `matched_via` | Which SSW entry's start time made the match (its own ID, or a merged duplicate's) | `gev_20260216_1224` |
+| `merged_from` | Duplicate SSW entries merged into this flare, each with its ID, times, position, link and snapshots (only on merged flares) | `[{"event_id": "gev_20261001_2121", ...}]` |
+| `end_time_diff` | SSW stop minus NOAA end, in minutes; `null` when unavailable | `0` |
 | `pix_x` | X pixel coordinate on 512x512 image | `300.5` |
 | `pix_y` | Y pixel coordinate on 512x512 image | `210.3` |
  
@@ -551,7 +552,7 @@ Any field the source left blank is `null`.
  
 | Source | URL | Description |
 |--------|-----|-------------|
-| LMSAL Archive | `https://www.lmsal.com/solarsoft/latest_events_archive.html` | Solar flare event snapshots |
+| SSW archive (hosted by LMSAL) | `https://www.lmsal.com/solarsoft/latest_events_archive.html` | Solar flare event snapshots |
 | NOAA FTP | `ftp://ftp.swpc.noaa.gov/pub/indices/events` | Daily solar event reports |
 | NCEI SciQuality | `https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/multi/l2/data/xrsf-l2-flrpt_science/csv/` | Science-quality GOES XRS flare report |
 | Helioviewer | `https://api.helioviewer.org/v2/` | SDO/HMI and SOHO/MDI magnetograms for the flare popup |
@@ -567,18 +568,18 @@ Any field the source left blank is `null`.
 > Across matched pairs, begin times are identical to the minute in **99.2%** of cases, the mean
 > offset is **−0.0001 minutes**, and end times agree exactly in **93.1%** of cases. Two independent
 > detection pipelines — different instruments, different background subtraction, different onset
-> criteria — do not produce agreement like that. The overwhelming likelihood is that LMSAL ingests
+> criteria — do not produce agreement like that. The overwhelming likelihood is that SSW ingests
 > NOAA's event list rather than deriving onset times independently.
 >
-> If so, `HIGH` means *"this LMSAL record was successfully matched back to the NOAA row it derives
+> If so, `HIGH` means *"this SSW record was successfully matched back to the NOAA row it derives
 > from"*. That is a **provenance and integrity check**, not independent confirmation of a flare. It
 > is still a useful thing to measure — it detects transcription errors, dropped records and
 > classification drift — but it cannot be cited as cross-instrument validation.
 >
-> Anyone using this dataset for that purpose should establish LMSAL's independence first.
+> Anyone using this dataset for that purpose should establish SSW's independence first.
  
-Each LMSAL event is compared against NOAA/GOES XRA events for the same date, and each NOAA flare
-against LMSAL events, with the same rule:
+Each SSW event is compared against NOAA/GOES XRA events for the same date, and each NOAA flare
+against SSW events, with the same rule:
  
 ```
 HIGH → the other catalogue has a flare with the same GOES class starting within ±1 minute
@@ -594,7 +595,7 @@ events have no NOAA flare at that time at all.
  
 ### Choosing the matching window
  
-The window is derived from the lag distribution — the histogram of (LMSAL begin − NOAA begin) over
+The window is derived from the lag distribution — the histogram of (SSW begin − NOAA begin) over
 same-date, same-class pairs. That histogram is a mixture of real matches and chance coincidences, so
 the chance rate has to be estimated before any excess can be judged significant.
  
@@ -663,16 +664,16 @@ By this analysis W = 2 is the largest value that holds under *every* estimate in
 conservative, and any value in 1–4 is defensible.
 
 **Current setting: `MATCH_WINDOW_MINUTES = 1`** (2026-11-16), re-derived on the data through 2026-10-28
-(50,352 LMSAL flares, 56,608 NOAA flares, 46,084 same-date same-class pairs). 99.5% of pairs within 3
+(50,352 SSW flares, 56,608 NOAA flares, 46,084 same-date same-class pairs). 99.5% of pairs within 3
 minutes agree to the exact minute. The chance level is 11.3 pairs per signed lag (95% CI 10.5-12.2,
 from |lag| 10-60; variance/mean 1.65, so wider than Poisson). Lag 1 is clearly real (100 pairs against
 22.6 expected, about 77% real); lag 2 is about even (47, 52%); lag 3 is mostly chance (37, 39%; z = 3.0
 with a Poisson error, 2.3 once the extra scatter is allowed for); lags 4-8 show no excess. Among the
-49,949 flares LMSAL listed only once, lags 2 and 3 show no excess at all. `analysis/window_significance.py`
+49,949 flares SSW listed only once, lags 2 and 3 show no excess at all. `analysis/window_significance.py`
 (a lag is accepted only if a pair there is more than 50% likely real) gives W = 1 across the whole
-confidence interval of the background. The lag distribution is lopsided (LMSAL earlier than NOAA 139
-times against 45 later, at |lag| 1-3), so LMSAL sometimes gives an earlier start. HIGH is 71.57% (W = 0),
-71.67% (W = 1), 71.72% (W = 2), 71.76% (W = 3) and 71.79% (W = 4) of LMSAL flares: the choice moves it by
+confidence interval of the background. The lag distribution is lopsided (SSW earlier than NOAA 139
+times against 45 later, at |lag| 1-3), so SSW sometimes gives an earlier start. HIGH is 71.57% (W = 0),
+71.67% (W = 1), 71.72% (W = 2), 71.76% (W = 3) and 71.79% (W = 4) of SSW flares: the choice moves it by
 less than 0.25 points. The precision/recall table printed by `window_optimization.py` is circular (its
 background comes from the same data) and is not reported.
 
@@ -700,7 +701,7 @@ Reproduce with `python analysis/window_optimization.py` and `python analysis/tim
 ### What drives the LOW population
  
 `LOW` is not measuring NOAA coverage gaps. NOAA files are present for **all 3,177** dates in
-`events.json`, so no LMSAL event lacks a NOAA file entirely. Breaking the 10,687 LOW events down:
+`events.json`, so no SSW event lacks a NOAA file entirely. Breaking the 10,687 LOW events down:
  
 | Cause | Events | Share of LOW |
 |-------|--------|--------------|
@@ -709,7 +710,7 @@ Reproduce with `python analysis/window_optimization.py` and `python analysis/tim
 | XRA rows present, none of the same GOES class | **8,062** | **76.0%** |
 | Same GOES class present, outside the time window | 1,851 | 17.4% |
 
-File coverage is exactly complete — 3,177 LMSAL dates, 3,177 NOAA files, none missing in either
+File coverage is exactly complete — 3,177 SSW dates, 3,177 NOAA files, none missing in either
 direction and no truncated downloads. 301 files (9.5%) contain no usable XRA row, and two are
 zero-byte, left behind by an older version of the downloader's error path.
  
@@ -730,7 +731,7 @@ depends on each pipeline's decay criteria. Requiring end-time agreement would al
 events where the two sources disagree would be excluded from the comparison rather than counted as
 disagreements.
  
-Instead each matched event stores `end_time_diff` — LMSAL stop minus NOAA end, in minutes — so
+Instead each matched event stores `end_time_diff` — SSW stop minus NOAA end, in minutes — so
 duration agreement is a reportable result. It is `null` for unmatched events, for events where NOAA
 gives no end time, and for the 212 events whose `event_stop` crosses midnight (that field carries no
 date, so the difference would be meaningless).

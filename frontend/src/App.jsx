@@ -24,7 +24,7 @@ function App(){
     setQuery(next)
   }
 
-  const view = TABS.includes(query.view) ? query.view : 'lmsal'
+  const view = TABS.includes(query.view) ? query.view : 'ssw'
   const filters = pick(query, FILTER_KEYS)
   const page = Number(query.page) || 0
 

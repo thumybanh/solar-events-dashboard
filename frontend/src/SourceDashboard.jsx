@@ -94,7 +94,7 @@ function FlarePopup({event, sourceKey, source, onClose}){
           )}
           {merged && (
             <p className="provenance">
-              LMSAL also listed this flare as{' '}
+              SSW also listed this flare as{' '}
               {merged.entries.map((m, i) => (
                 <span key={m.id}>{i > 0 && ', '}
                   {m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">{m.id} ↗</a> : m.id}

@@ -37,7 +37,7 @@ def client(tmp_path_factory):
     import api_sources
 
     paths = build_fixture_files(tmp_path_factory.mktemp('api'))
-    env = {'LMSAL_EVENTS_PATH': 'lmsal', 'NOAA_EVENTS_PATH': 'noaa', 'SCIQUALITY_EVENTS_PATH': 'sciquality'}
+    env = {'LMSAL_EVENTS_PATH': 'ssw', 'NOAA_EVENTS_PATH': 'noaa', 'SCIQUALITY_EVENTS_PATH': 'sciquality'}
     saved = {}
     for name, key in env.items():
         source = api_sources.SOURCES[key]
@@ -154,7 +154,7 @@ def test_a_merged_duplicate_id_still_finds_its_flare(tmp_path):
         {'event_id': 'gev_20261001_2120', 'event_start': '2026/10/01 21:20:00', 'event_GOES': 'C1.5',
          'event_position': 'N22E64( 4545 )', 'merged_from': [{'event_id': 'gev_20261001_2121', 'event_start': '2026/10/01 21:21:00'}]},
     ]))
-    source = api_sources.Source('lmsal', str(path), api_sources.LMSAL_FIELDS)
+    source = api_sources.Source('ssw', str(path), api_sources.SSW_FIELDS)
     assert source.find('gev_20261001_2121')['event_id'] == 'gev_20261001_2120'
     assert source.find('gev_20261001_2120')['event_id'] == 'gev_20261001_2120'
     assert source.find('gev_19990101_0000') is None

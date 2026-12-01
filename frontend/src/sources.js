@@ -4,11 +4,11 @@
 const flux = (value) => value.toExponential(2)
 
 export const SOURCES = {
-  lmsal: {
-    label: 'LMSAL',
+  ssw: {
+    label: 'SSW',
     path: '',
     hasFlag: true,
-    about: 'Flares from the LMSAL SolarSoft latest-events archive, from 2002-09-26.',
+    about: 'Flares from the SSW (SolarSoft Latest Events) archive, hosted by LMSAL, from 2002-09-26.',
     columns: [
       {key: 'event_id', label: 'Event ID'},
       {key: 'event_start', label: 'Start'},
@@ -64,8 +64,8 @@ export const cell = (event, column) => {
   return column.format ? column.format(value) : String(value)
 }
 
-// LMSAL and NOAA are flagged against each other, so each one's "other catalogue" is the opposite one
-const OTHER_CATALOGUE = {lmsal: 'NOAA', noaa: 'LMSAL'}
+// SSW and NOAA are flagged against each other, so each one's "other catalogue" is the opposite one
+const OTHER_CATALOGUE = {ssw: 'NOAA', noaa: 'SSW'}
 const FLAG_HELP = {
   HIGH: (other) => `The ${other} catalogue has a flare of the same class starting at about the same time.`,
   LOW: (other) => `The ${other} catalogue has a flare starting at about the same time, but of a different class.`,
@@ -76,18 +76,18 @@ export const flagHelp = (flag, sourceKey) => {
   return other && FLAG_HELP[flag] ? FLAG_HELP[flag](other) : ''
 }
 
-// Where each flare's record came from (provenance). LMSAL has a page per event; NOAA publishes one
+// Where each flare's record came from (provenance). SSW has a page per event (on LMSAL's site); NOAA publishes one
 // report per day and NCEI one CSV per year, so for those the note names the line to look for.
 const NOAA_REPORTS = 'https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/solar_event_reports'
 const NCEI_REPORTS = 'https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/multi/l2/data/xrsf-l2-flrpt_science/csv'
 const ORDINAL = {2: 'second', 3: 'third', 4: 'fourth'}
 
 export const sourceLink = (sourceKey, event) => {
-  if (sourceKey === 'lmsal') {
-    // the link LMSAL's own snapshot gave; old events without one fall back to the snapshot itself
+  if (sourceKey === 'ssw') {
+    // the link SSW's own snapshot gave; old events without one fall back to the snapshot itself
     return event.event_url
-      ? {url: event.event_url, label: 'LMSAL event page', note: ''}
-      : {url: event.seen_in_dates?.[0], label: 'LMSAL latest-events page listing this event', note: ''}
+      ? {url: event.event_url, label: 'SSW event page', note: ''}
+      : {url: event.seen_in_dates?.[0], label: 'SSW latest-events page listing this event', note: ''}
   }
   if (sourceKey === 'noaa') {
     const [, ymd, number, repeat] = event.event_id.split('_')
@@ -101,11 +101,11 @@ export const sourceLink = (sourceKey, event) => {
     label: `NCEI science-quality flare report, ${year} (CSV)`, note: `flare_id ${flareId}`}
 }
 
-// LMSAL flares that were listed more than once are merged into one record (pipeline/dedupe_lmsal.py);
+// SSW flares that were listed more than once are merged into one record (pipeline/dedupe_lmsal.py);
 // the popup lists the merged entries and, when a merged entry's start time is what matched NOAA, says so
 export const mergedNote = (sourceKey, event) => {
   const merged = event.merged_from || []
-  if (sourceKey !== 'lmsal' || !merged.length) return null
+  if (sourceKey !== 'ssw' || !merged.length) return null
   const via = merged.find(m => m.event_id === event.matched_via)
   return {
     entries: merged.map(m => ({id: m.event_id, start: m.event_start, url: m.event_url})),

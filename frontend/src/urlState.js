@@ -8,9 +8,18 @@ export const parseFormat = (value) => {
   return format === 'csv' || format === 'json' ? {format} : {error: `format must be csv or json, got "${value}".`}
 }
 
+// links made before SSW was called LMSAL still say lmsal; read them as ssw
+const renamed = (value) => String(value).split(',').map(name => name === 'lmsal' ? 'ssw' : name).join(',')
+
+export const normalizeQuery = (query) => ({
+  ...query,
+  ...(query.view ? {view: renamed(query.view)} : {}),
+  ...(query.sources ? {sources: renamed(query.sources)} : {}),
+})
+
 export const readQuery = () => {
   const params = new URLSearchParams(window.location.search)
-  return Object.fromEntries(KEYS.filter(k => params.get(k)).map(k => [k, params.get(k)]))
+  return normalizeQuery(Object.fromEntries(KEYS.filter(k => params.get(k)).map(k => [k, params.get(k)])))
 }
 
 export const writeQuery = (state, push = true) => {

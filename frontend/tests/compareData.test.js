@@ -5,23 +5,23 @@ import { helioDate, imageSourceFor, minutesApart, screenshotURL } from '../src/s
 
 const counts = {
   mode: 'counts', bin: 'year',
-  coverage: {LMSAL: '2002-09-26', SciQuality: '1995-01-03'},
-  coverage_end: {LMSAL: '2026-10-03', SciQuality: '2025-12-31'},
+  coverage: {SSW: '2002-09-26', SciQuality: '1995-01-03'},
+  coverage_end: {SSW: '2026-10-03', SciQuality: '2025-12-31'},
   series: {
-    LMSAL: [['2001', 0], ['2002', 770], ['2026', 2980]],
+    SSW: [['2001', 0], ['2002', 770], ['2026', 2980]],
     SciQuality: [['2001', 3600], ['2002', 3590], ['2026', 0]],
   },
 }
 
 test('a bin is covered only between a catalogue\'s first and last date', () => {
-  assert.equal(covered(counts, 'LMSAL', '2001'), false)
-  assert.equal(covered(counts, 'LMSAL', '2002'), true)
+  assert.equal(covered(counts, 'SSW', '2001'), false)
+  assert.equal(covered(counts, 'SSW', '2002'), true)
   assert.equal(covered(counts, 'SciQuality', '2026'), false)
   assert.equal(covered(counts, 'SciQuality', '2025'), true)
 })
 
 test('CSV leaves bins outside coverage empty instead of writing 0', () => {
-  assert.equal(toCSV(counts), 'year,LMSAL,SciQuality\n2001,,3600\n2002,770,3590\n2026,2980,')
+  assert.equal(toCSV(counts), 'year,SSW,SciQuality\n2001,,3600\n2002,770,3590\n2026,2980,')
 })
 
 test('CSV for individual flares writes N/A for missing values', () => {

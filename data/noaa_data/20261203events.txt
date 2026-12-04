@@ -1,0 +1,54 @@
+:Product: 20261203events.txt
+:Created: 2026 Dec 04 0627 UT
+:Date: 2026 12 03
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov 
+#
+# Missing data: ////
+# Updated every 5 minutes.
+#                            Edited Events for 2026 Dec 03
+#
+#Event    Begin    Max       End  Obs  Q  Type  Loc/Frq   Particulars       Reg#
+#-------------------------------------------------------------------------------
+
+9600       0013   ////      0013  LEA  C   RSP  025-071   III/2                 
+
+9610 +     0503   0520      0528  G18  5   XRA  1-8A      M1.0    7.0E-03   4588
+
+9620 +     0717   0727      0734  G18  5   XRA  1-8A      C3.0    2.5E-03   4583
+
+9640       0855   ////      0855  LEA  C   RSP  025-117   III/2                 
+
+9630 +     0903   0910      0916  G18  5   XRA  1-8A      C1.0    7.5E-04   4583
+
+9660 +     0918   0925      0930  G18  5   XRA  1-8A      C8.9    4.1E-03   4583
+9660 +     0922   0923      0930  LEA  3   FLA  N05W40    SF                4583
+
+9670 +     0939   0946      0949  G18  5   XRA  1-8A      C4.0    2.3E-03   4583
+9670       0940   0946      0956  SVI  3   FLA  N05W41    SF                4583
+
+9680 +     1006   1011      1016  G18  5   XRA  1-8A      C1.4    8.4E-04   4583
+
+9690 +     1054   1101      1110  G18  5   XRA  1-8A      B9.6    8.4E-04   4588
+
+9700 +     1111   1115      1121  G18  5   XRA  1-8A      C1.0    6.5E-04   4583
+
+9710 +     1653   1701      1705  G18  5   XRA  1-8A      B9.3    6.7E-04   4588
+
+9720 +     1849   ////      1849  SAG  C   RSP  025-094   III/1                 
+
+9730 +     1928   1935      1941  G18  5   XRA  1-8A      B8.0    6.1E-04   4583
+
+9740 +     1947   1952      1957  G18  5   XRA  1-8A      C1.0    6.2E-04   4583
+
+9750       2001   ////      2003  PAL  C   RSP  025-092   III/1                 
+
+9780       2036   ////      2330  HOL  2   DSF  S09E19    37                4584
+
+9770       2124   ////      2129  PAL  C   RSP  025-070   III/2                 
+
+9760       2137   2141      2146  G19  5   XRA  1-8A      B7.4    4.2E-04       
+
+9790       2346   ////      2346  LEA  C   RSP  025-084   III/2                 
+
+9800 +     2349   2357      0003  G18  5   XRA  1-8A      C1.4    9.8E-04       

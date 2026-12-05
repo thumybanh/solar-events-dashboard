@@ -1082846,7 +1082846,8 @@
     "event_GOES": "C1.9",
     "event_position": "S10E04( 4584 )",
     "seen_in_dates": [
-      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261202_2359/index.html"
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261202_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
     ],
     "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/02/gev_20261202_2135/index.html",
     "quality_flag": "HIGH",
@@ -1082864,7 +1082865,8 @@
     "event_GOES": "C2.9",
     "event_position": "S09E89",
     "seen_in_dates": [
-      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261202_2359/index.html"
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261202_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
     ],
     "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/02/gev_20261202_2212/index.html",
     "quality_flag": "HIGH",
@@ -1082873,5 +1082875,519 @@
     "end_time_diff": 0,
     "pix_x": 58.55176439483145,
     "pix_y": 287.27737642224713
+  },
+  {
+    "event_id": "gev_20261203_0717",
+    "event_start": "2026/12/03 07:17:00",
+    "event_stop": "07:34:00",
+    "event_peak": "07:27:00",
+    "event_GOES": "C3.0",
+    "event_position": "N04W39( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0717/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9620",
+    "matched_via": "gev_20261203_0717",
+    "end_time_diff": 0,
+    "pix_x": 381.9645442188113,
+    "pix_y": 242.0034948899837
+  },
+  {
+    "event_id": "gev_20261203_0903",
+    "event_start": "2026/12/03 09:03:00",
+    "event_stop": "09:16:00",
+    "event_peak": "09:10:00",
+    "event_GOES": "C1.0",
+    "event_position": "N04W41( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0903/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9630",
+    "matched_via": "gev_20261203_0903",
+    "end_time_diff": 0,
+    "pix_x": 387.30278576195474,
+    "pix_y": 242.00496267848285
+  },
+  {
+    "event_id": "gev_20261203_0918",
+    "event_start": "2026/12/03 09:18:00",
+    "event_stop": "09:30:00",
+    "event_peak": "09:25:00",
+    "event_GOES": "C8.9",
+    "event_position": "N04W41( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0918/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9660",
+    "matched_via": "gev_20261203_0918",
+    "end_time_diff": 0,
+    "pix_x": 387.30278576195474,
+    "pix_y": 242.00496267848285
+  },
+  {
+    "event_id": "gev_20261203_0939",
+    "event_start": "2026/12/03 09:39:00",
+    "event_stop": "09:49:00",
+    "event_peak": "09:46:00",
+    "event_GOES": "C4.0",
+    "event_position": "N05W41( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0939/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9670",
+    "matched_via": "gev_20261203_0939",
+    "end_time_diff": 0,
+    "pix_x": 387.12191540727736,
+    "pix_y": 238.51428271496832
+  },
+  {
+    "event_id": "gev_20261203_1006",
+    "event_start": "2026/12/03 10:06:00",
+    "event_stop": "10:16:00",
+    "event_peak": "10:11:00",
+    "event_GOES": "C1.4",
+    "event_position": "N04W41( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_1006/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9680",
+    "matched_via": "gev_20261203_1006",
+    "end_time_diff": 0,
+    "pix_x": 387.30278576195474,
+    "pix_y": 242.00496267848285
+  },
+  {
+    "event_id": "gev_20261203_1054",
+    "event_start": "2026/12/03 10:54:00",
+    "event_stop": "11:10:00",
+    "event_peak": "11:01:00",
+    "event_GOES": "B9.6",
+    "event_position": "S11E88(  )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_1054/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9690",
+    "matched_via": "gev_20261203_1054",
+    "end_time_diff": 0,
+    "pix_x": 59.83756189297807,
+    "pix_y": 294.1532148205319
+  },
+  {
+    "event_id": "gev_20261203_1111",
+    "event_start": "2026/12/03 11:11:00",
+    "event_stop": "11:21:00",
+    "event_peak": "11:15:00",
+    "event_GOES": "C1.0",
+    "event_position": "N03W41( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_1111/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9700",
+    "matched_via": "gev_20261203_1111",
+    "end_time_diff": 0,
+    "pix_x": 387.44352107602367,
+    "pix_y": 245.4999506797135
+  },
+  {
+    "event_id": "gev_20261203_1653",
+    "event_start": "2026/12/03 16:53:00",
+    "event_stop": "17:05:00",
+    "event_peak": "17:01:00",
+    "event_GOES": "B9.3",
+    "event_position": "S10E82( 4588 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_1653/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9710",
+    "matched_via": "gev_20261203_1653",
+    "end_time_diff": 0,
+    "pix_x": 60.905072395743304,
+    "pix_y": 290.7384460329673
+  },
+  {
+    "event_id": "gev_20261203_1928",
+    "event_start": "2026/12/03 19:28:00",
+    "event_stop": "19:41:00",
+    "event_peak": "19:35:00",
+    "event_GOES": "B8.0",
+    "event_position": "N04W46( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_1928/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9730",
+    "matched_via": "gev_20261203_1928",
+    "end_time_diff": 0,
+    "pix_x": 399.9273708591232,
+    "pix_y": 242.00888895896765
+  },
+  {
+    "event_id": "gev_20261203_1947",
+    "event_start": "2026/12/03 19:47:00",
+    "event_stop": "19:57:00",
+    "event_peak": "19:52:00",
+    "event_GOES": "C1.0",
+    "event_position": "N04W46( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html",
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_1947/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9740",
+    "matched_via": "gev_20261203_1947",
+    "end_time_diff": 0,
+    "pix_x": 399.9273708591232,
+    "pix_y": 242.00888895896765
+  },
+  {
+    "event_id": "gev_20261203_2137",
+    "event_start": "2026/12/03 21:37:00",
+    "event_stop": "21:46:00",
+    "event_peak": "21:41:00",
+    "event_GOES": "B7.4",
+    "event_position": "S11W09( 4584 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_2137/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9760",
+    "matched_via": "gev_20261203_2137",
+    "end_time_diff": 0,
+    "pix_x": 286.8396955444517,
+    "pix_y": 294.32037555456026
+  },
+  {
+    "event_id": "gev_20261203_2349",
+    "event_start": "2026/12/03 23:49:00",
+    "event_stop": "00:03:00",
+    "event_peak": "23:57:00",
+    "event_GOES": "C1.4",
+    "event_position": "S10E76( 4588 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_2349/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9800",
+    "matched_via": "gev_20261203_2349",
+    "end_time_diff": 0,
+    "pix_x": 64.74972399641581,
+    "pix_y": 290.7548320918321
+  },
+  {
+    "event_id": "gev_20261204_0058",
+    "event_start": "2026/12/04 00:58:00",
+    "event_stop": "01:09:00",
+    "event_peak": "01:06:00",
+    "event_GOES": "B9.6",
+    "event_position": "S10E75( 4588 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_0058/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261204_9810",
+    "matched_via": "gev_20261204_0058",
+    "end_time_diff": 0,
+    "pix_x": 65.59628538307493,
+    "pix_y": 290.7575290176052
+  },
+  {
+    "event_id": "gev_20261204_0121",
+    "event_start": "2026/12/04 01:21:00",
+    "event_stop": "01:30:00",
+    "event_peak": "01:26:00",
+    "event_GOES": "B8.5",
+    "event_position": "S11W11( 4584 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_0121/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261204_9820",
+    "matched_via": "gev_20261204_0121",
+    "end_time_diff": 0,
+    "pix_x": 293.6152864182389,
+    "pix_y": 294.3193052092266
+  },
+  {
+    "event_id": "gev_20261204_0448",
+    "event_start": "2026/12/04 04:48:00",
+    "event_stop": "05:04:00",
+    "event_peak": "04:56:00",
+    "event_GOES": "B7.6",
+    "event_position": "N05W51( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_0448/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 411.2319877995842,
+    "pix_y": 238.52450693143547
+  },
+  {
+    "event_id": "gev_20261204_1125",
+    "event_start": "2026/12/04 11:25:00",
+    "event_stop": "11:34:00",
+    "event_peak": "11:32:00",
+    "event_GOES": "B8.9",
+    "event_position": "S09W17( 4584 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_1125/index.html",
+    "quality_flag": "LOW",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 313.98763291350474,
+    "pix_y": 287.41321206187587
+  },
+  {
+    "event_id": "gev_20261204_1428",
+    "event_start": "2026/12/04 14:28:00",
+    "event_stop": "14:56:00",
+    "event_peak": "14:51:00",
+    "event_GOES": "C1.4",
+    "event_position": "N05E89",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_1428/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261204_9880",
+    "matched_via": "gev_20261204_1428",
+    "end_time_diff": 0,
+    "pix_x": 56.85114980865353,
+    "pix_y": 238.57414253515162
+  },
+  {
+    "event_id": "gev_20261204_1456",
+    "event_start": "2026/12/04 14:56:00",
+    "event_stop": "15:08:00",
+    "event_peak": "15:06:00",
+    "event_GOES": "C1.4",
+    "event_position": "N04E89",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_1456/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261204_9900",
+    "matched_via": "gev_20261204_1456",
+    "end_time_diff": 0,
+    "pix_x": 56.577384963429495,
+    "pix_y": 242.05293864071467
+  },
+  {
+    "event_id": "gev_20261204_1757",
+    "event_start": "2026/12/04 17:57:00",
+    "event_stop": "18:16:00",
+    "event_peak": "18:06:00",
+    "event_GOES": "B9.7",
+    "event_position": "S14W19( 4584 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_1757/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261204_9910",
+    "matched_via": "gev_20261204_1757",
+    "end_time_diff": 0,
+    "pix_x": 319.4265525428641,
+    "pix_y": 304.57355665465377
+  },
+  {
+    "event_id": "gev_20261204_2228",
+    "event_start": "2026/12/04 22:28:00",
+    "event_stop": "22:43:00",
+    "event_peak": "22:38:00",
+    "event_GOES": "C1.5",
+    "event_position": "N05W62( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261204_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/04/gev_20261204_2228/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261204_9920",
+    "matched_via": "gev_20261204_2228",
+    "end_time_diff": 0,
+    "pix_x": 432.23429748646595,
+    "pix_y": 238.5375150137817
+  },
+  {
+    "event_id": "gev_20261202_2304",
+    "event_start": "2026/12/02 23:04:00",
+    "event_stop": "23:31:00",
+    "event_peak": "23:12:00",
+    "event_GOES": "C1.1",
+    "event_position": "S04E81( 4587 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/02/gev_20261202_2304/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 58.87540963108091,
+    "pix_y": 269.95606768301667
+  },
+  {
+    "event_id": "gev_20261203_0144",
+    "event_start": "2026/12/03 01:44:00",
+    "event_stop": "02:13:00",
+    "event_peak": "01:59:00",
+    "event_GOES": "C1.2",
+    "event_position": "N05W38( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0144/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 379.06704649182234,
+    "pix_y": 238.51156432484188
+  },
+  {
+    "event_id": "gev_20261203_0230",
+    "event_start": "2026/12/03 02:30:00",
+    "event_stop": "02:45:00",
+    "event_peak": "02:40:00",
+    "event_GOES": "C1.0",
+    "event_position": "N04W37( 4583 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0230/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 376.47116786816036,
+    "pix_y": 242.00208861020806
+  },
+  {
+    "event_id": "gev_20261203_0427",
+    "event_start": "2026/12/03 04:27:00",
+    "event_stop": "04:39:00",
+    "event_peak": "04:31:00",
+    "event_GOES": "C1.1",
+    "event_position": "S03E77( 4587 )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0427/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 61.26356731222705,
+    "pix_y": 266.4741198625093
+  },
+  {
+    "event_id": "gev_20261203_0503",
+    "event_start": "2026/12/03 05:03:00",
+    "event_stop": "05:28:00",
+    "event_peak": "05:20:00",
+    "event_GOES": "M1.0",
+    "event_position": "S09E89(  )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0503/index.html",
+    "quality_flag": "HIGH",
+    "matched_noaa_id": "noaa_20261203_9610",
+    "matched_via": "gev_20261203_0503",
+    "end_time_diff": 0,
+    "pix_x": 58.55176439483145,
+    "pix_y": 287.27737642224713
+  },
+  {
+    "event_id": "gev_20261203_0530",
+    "event_start": "2026/12/03 05:30:00",
+    "event_stop": "05:40:00",
+    "event_peak": "05:34:00",
+    "event_GOES": "C6.3",
+    "event_position": "S09E85(  )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0530/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 59.21010595991049,
+    "pix_y": 287.28740078382805
+  },
+  {
+    "event_id": "gev_20261203_0540",
+    "event_start": "2026/12/03 05:40:00",
+    "event_stop": "05:57:00",
+    "event_peak": "05:44:00",
+    "event_GOES": "C6.8",
+    "event_position": "S09E89(  )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0540/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 58.55176439483145,
+    "pix_y": 287.27737642224713
+  },
+  {
+    "event_id": "gev_20261203_0602",
+    "event_start": "2026/12/03 06:02:00",
+    "event_stop": "06:22:00",
+    "event_peak": "06:09:00",
+    "event_GOES": "C1.4",
+    "event_position": "S10E89(  )",
+    "seen_in_dates": [
+      "https://www.lmsal.com/solarsoft/ssw/last_events-2026/last_events_20261203_2359/index.html"
+    ],
+    "event_url": "https://www.lmsal.com/solarsoft/latest_events_archive/events_summary/2026/12/03/gev_20261203_0602/index.html",
+    "quality_flag": "N/A",
+    "matched_noaa_id": null,
+    "matched_via": null,
+    "end_time_diff": null,
+    "pix_x": 59.12765906270627,
+    "pix_y": 290.71906435296444
   }
 ]

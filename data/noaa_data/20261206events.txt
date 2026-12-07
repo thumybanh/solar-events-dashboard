@@ -1,0 +1,25 @@
+:Product: 20261206events.txt
+:Created: 2026 Dec 07 1527 UT
+:Date: 2026 12 06
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov 
+#
+# Missing data: ////
+# Updated every 5 minutes.
+#                            Edited Events for 2026 Dec 06
+#
+#Event    Begin    Max       End  Obs  Q  Type  Loc/Frq   Particulars       Reg#
+#-------------------------------------------------------------------------------
+
+9960       1102   1109      1114  G19  5   XRA  1-8A      B6.8    5.1E-04       
+
+9970       1501   1503      1503  SAG  G   RBR  245       280                   
+
+9990       1553   1553      1554  SAG  G   RBR  245       120                   
+
+  10       1617   1617      1617  SAG  G   RBR  245       120                   
+
+  20 +     1717   1724      1733  G18  5   XRA  1-8A      C1.4    1.1E-03   4590
+  20       1726   ////      1734  SAG  C   RSP  038-180   II/2    521           
+
+  30 +     2221   2241      2246  G18  5   XRA  1-8A      C1.0    1.4E-03   4588

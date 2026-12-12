@@ -1,0 +1,47 @@
+:Product: 20261211events.txt
+:Created: 2026 Dec 12 2107 UT
+:Date: 2026 12 11
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov 
+#
+# Missing data: ////
+# Updated every 5 minutes.
+#                            Edited Events for 2026 Dec 11
+#
+#Event    Begin    Max       End  Obs  Q  Type  Loc/Frq   Particulars       Reg#
+#-------------------------------------------------------------------------------
+
+ 550 +     0010   0018      0021  G18  5   XRA  1-8A      B8.6    5.7E-04   4590
+ 550       0012   0012      0012  PAL  U   RBR  245       140                   
+
+ 570       0114   ////      0114  LEA  C   RSP  025-057   III/2                 
+
+ 560       0116   0116      0116  PAL  U   RBR  245       190                   
+
+ 580       0224   ////      0225  LEA  C   RSP  025-129   III/2                 
+
+ 620       0227   0234      0237  G19  5   XRA  1-8A      B7.6    5.2E-04   4590
+ 620 +     0227   0234      0237  G18  5   XRA  1-8A      B7.9    5.4E-04   4590
+
+ 600       0457   0502      0508  G19  5   XRA  1-8A      B8.5    5.9E-04   4590
+
+ 610       0520   ////      0521  LEA  C   RSP  025-180   III/2                 
+
+ 630 +     0806   0817      0825  G18  5   XRA  1-8A      C1.1    1.1E-03   4590
+
+ 640 +     1259   1306      1311  G18  5   XRA  1-8A      C1.1    7.6E-04   4590
+
+ 660       1911   ////      1917  SAG  C   RSP  025-180   III/2                 
+
+ 650 +     1912   1916      1921  G18  5   XRA  1-8A      B5.8    3.3E-04   4588
+ 650       1913   ////      1918  PAL  C   RSP  025-075   III/2                 
+
+ 680       2028   2035      2042  G19  5   XRA  1-8A      B5.2    4.5E-04       
+
+ 670       2030   2030      2030  PAL  U   RBR  245       400                   
+
+ 690       2128   2133      2139  HOL  3   FLA  N11E09    3B                    
+
+ 710       2306   ////      2355  PAL  C   RSP  025-047   VI/1                  
+
+ 700       2325   ////      2325  LEA  C   RSP  038-061   III/2                 

@@ -855658,5 +855658,50 @@
     "matched_lmsal_id": null,
     "pix_x": null,
     "pix_y": null
+  },
+  {
+    "event_id": "noaa_20261217_1110",
+    "date": "2026-12-17",
+    "begin": "2026-12-17 19:39:00",
+    "peak": "2026-12-17 19:45:00",
+    "end": "2026-12-17 19:47:00",
+    "goes_class": "B4.4",
+    "observatory": "G18",
+    "active_region": null,
+    "location": null,
+    "quality_flag": "N/A",
+    "matched_lmsal_id": null,
+    "pix_x": null,
+    "pix_y": null
+  },
+  {
+    "event_id": "noaa_20261217_1140",
+    "date": "2026-12-17",
+    "begin": "2026-12-17 23:03:00",
+    "peak": "2026-12-17 23:11:00",
+    "end": "2026-12-17 23:16:00",
+    "goes_class": "B1.9",
+    "observatory": "G18",
+    "active_region": 4593,
+    "location": null,
+    "quality_flag": "N/A",
+    "matched_lmsal_id": null,
+    "pix_x": null,
+    "pix_y": null
+  },
+  {
+    "event_id": "noaa_20261217_1130",
+    "date": "2026-12-17",
+    "begin": "2026-12-17 23:16:00",
+    "peak": "2026-12-17 23:22:00",
+    "end": "2026-12-17 23:26:00",
+    "goes_class": "B1.8",
+    "observatory": "G18",
+    "active_region": 4593,
+    "location": null,
+    "quality_flag": "N/A",
+    "matched_lmsal_id": null,
+    "pix_x": null,
+    "pix_y": null
   }
 ]

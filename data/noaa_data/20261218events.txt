@@ -1,0 +1,37 @@
+:Product: 20261218events.txt
+:Created: 2026 Dec 19 0927 UT
+:Date: 2026 12 18
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov 
+#
+# Missing data: ////
+# Updated every 5 minutes.
+#                            Edited Events for 2026 Dec 18
+#
+#Event    Begin    Max       End  Obs  Q  Type  Loc/Frq   Particulars       Reg#
+#-------------------------------------------------------------------------------
+
+1150 +     0003   0010      0024  G18  5   XRA  1-8A      B1.9    2.4E-04   4593
+
+1160 +     0810   0815      0820  G18  5   XRA  1-8A      B8.0    3.5E-04   4594
+1160       0814   0814      0817  LEA  3   FLA  N12E55    SF                    
+
+1170 +     0857   0902      0904  G18  5   XRA  1-8A      B4.3    1.8E-04   4594
+
+1180 +     0942   0947      0949  G18  5   XRA  1-8A      B7.8    2.3E-04   4594
+
+1190 +     1039   1045      1048  G18  5   XRA  1-8A      B3.4    1.7E-04   4594
+
+1200 +     1210   1219      1225  G18  5   XRA  1-8A      B5.7    3.5E-04   4593
+
+1210 +     1311   1318      1325  G18  5   XRA  1-8A      B2.5    2.1E-04   4593
+
+1220       1813   1818      1823  G19  5   XRA  1-8A      B1.3    8.2E-05   4594
+
+1230       1941   1950      1957  G19  5   XRA  1-8A      B1.7    1.7E-04   4594
+
+1240       2101   2102      2102  PAL  U   RBR  245       260                   
+
+1250       2106   2106      2106  PAL  U   RBR  245       180                   
+
+1260 +     2109   2116      2120  G18  5   XRA  1-8A      B2.7    1.4E-04   4593

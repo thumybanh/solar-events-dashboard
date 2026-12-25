@@ -758,4 +758,16 @@ These are converted to image pixel coordinates using heliographic coordinate tra
 | `optimal_time_range` | Optimal window analysis for quality flags |
 | `old_time_range` | Latest working branch with daily scraper |
 
+---
+
+## License
+
+The source code of this project is distributed under
+the MIT License. See [LICENSE.txt](LICENSE.txt) for details.
+
+Solar flare observations and imagery obtained from SSW,
+NOAA/SWPC, NOAA/NCEI and Helioviewer remain subject to
+their respective providers' terms and attribution
+requirements.
+
  

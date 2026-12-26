@@ -1,0 +1,41 @@
+:Product: 20261225events.txt
+:Created: 2026 Dec 26 0927 UT
+:Date: 2026 12 25
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov 
+#
+# Missing data: ////
+# Updated every 5 minutes.
+#                            Edited Events for 2026 Dec 25
+#
+#Event    Begin    Max       End  Obs  Q  Type  Loc/Frq   Particulars       Reg#
+#-------------------------------------------------------------------------------
+
+1500       0113   ////      0113  LEA  C   RSP  025-071   III/2                 
+
+1510       0610   ////      0610  LEA  U   RSP  031-065   III/2                 
+
+1520       0729   ////      0729  LEA  U   RSP  044-075   III/2                 
+
+1530       0758   ////      0759  LEA  U   RSP  038-070   III/2                 
+
+1540       0831   ////      0831  LEA  C   RSP  025-148   III/2                 
+
+1610       1522   1529      1534  G19  5   XRA  1-8A      B3.3    2.9E-04       
+
+1550       1534   1540      1545  G19  5   XRA  1-8A      B3.5    2.6E-04       
+
+1560 +     1608   1617      1629  G18  5   XRA  1-8A      B5.5    6.8E-04       
+
+1570       1718   1723      1727  G19  5   XRA  1-8A      B5.4    3.1E-04       
+
+1590       1841   ////      1855  PAL  C   RSP  025-153   VI/1                  
+
+1580 +     1901   1910      1913  G18  5   XRA  1-8A      B6.6    4.2E-04       
+
+1600 +     1945   1954      2004  G18  5   XRA  1-8A      B6.4    6.9E-04       
+1600       1953   ////      1953  PAL  C   RSP  025-145   III/2                 
+
+1630       2106   ////      2209  HOL  2   SPY  ////      11                    
+
+1620 +     2127   2139      2145  G18  5   XRA  1-8A      B7.2    7.3E-04   4599

@@ -1,0 +1,60 @@
+:Product: 20261230events.txt
+:Created: 2026 Dec 31 1227 UT
+:Date: 2026 12 30
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+# Please send comments and suggestions to SWPC.Webmaster@noaa.gov 
+#
+# Missing data: ////
+# Updated every 5 minutes.
+#                            Edited Events for 2026 Dec 30
+#
+#Event    Begin    Max       End  Obs  Q  Type  Loc/Frq   Particulars       Reg#
+#-------------------------------------------------------------------------------
+
+2120 +     0014   0023      0027  G18  5   XRA  1-8A      B8.7    5.3E-04   4600
+2120 +     0018   ////      0024  LEA  C   RSP  025-140   III/2             4600
+2120       0020   0020      0027  LEA  3   FLA  N07E30    SF                4600
+
+2140       0158   ////      0248  LEA  C   RSP  025-180   VI/3                  
+
+2130 +     0209   0217      0219  G18  5   XRA  1-8A      C3.7    1.1E-03   4600
+2130       0215   0217      0220  LEA  3   FLA  N07E28    1N                4600
+2130       0215   ////      0216  PAL  C   RSP  025-075   III/2             4600
+
+2150 +     0444   0451      0455  G18  5   XRA  1-8A      B7.2    3.9E-04   4600
+2150       0448   ////      0453  LEA  C   RSP  025-180   III/2             4600
+2150       0451   0455      0457  LEA  3   FLA  N07E27    SF      DSD       4600
+
+2160       0529   ////      0530  LEA  C   RSP  025-111   III/2                 
+
+2170 +     0634   0640      0644  G18  5   XRA  1-8A      B8.4    4.5E-04   4600
+2170 +     0636   ////      0640  LEA  C   RSP  025-180   III/3                 
+
+2180 +     0939   ////      0943  LEA  C   RSP  025-160   III/2                 
+
+2200 +     1259   1310      1317  G18  5   XRA  1-8A      C3.8    2.2E-03   4602
+2200       1305   1308      1319  SVI  3   FLA  N19E44    SF                4602
+2200 +     1306   ////      1306  SVI  C   RSP  025-154   III/2             4602
+2200 +     1309   ////      1316  SVI  C   RSP  043-049   II/2    285       4602
+
+2220 +     1434   1443      1450  G18  5   XRA  1-8A      C1.4    1.1E-03   4602
+
+2210 +     1438   ////      1441  SAG  C   RSP  025-180   III/1             4602
+2210       1439   1440      1449  SVI  3   FLA  N18E42    SF                4602
+2210 +     1439   1439      1439  SAG  G   RBR  245       340               4602
+
+2230 +     1757   1802      1816  G18  5   XRA  1-8A      C1.3    1.3E-03   4597
+
+2300       1818   1822      1827  G18  5   XRA  1-8A      C1.2    7.3E-04   4602
+
+2240 +     1956   2003      2010  G18  5   XRA  1-8A      C1.2    7.7E-04   4597
+
+2270 +     2049   2103      2109  G18  5   XRA  1-8A      C8.8    5.1E-03   4600
+2270       2056   ////      2104  PAL  C   RSP  025-083   III/2                 
+
+2250       2058   ////      2100  SAG  C   RSP  025-087   III/1                 
+
+2270       2102   ////      2111  PAL  C   RSP  025-073   II/2    1097          
+2270       2103   ////      2107  SAG  C   RSP  025-072   II/2    2133          
+
+2280 +     2344   2351      2359  G18  5   XRA  1-8A      C1.0    8.3E-04   4602
